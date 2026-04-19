@@ -1,0 +1,67 @@
+# Development Environment Configuration
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/badminton_booking_dev
+    username: postgres
+    password: postgres
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+  thymeleaf:
+    cache: false
+
+logging:
+  level:
+    com.badminton.booking: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.web: DEBUG
+    org.springframework.amqp: DEBUG
+    org.springframework.cache: DEBUG
+
+app:
+  cache:
+    availability-ttl-minutes: 1  # Shorter TTL for development
+    search-results-ttl-minutes: 1
+
+  payment:
+    tng:
+      api-url: https://api-sandbox.tng.com.my
+      webhook-url: http://localhost:8080/api/v1/payments/callback
+
+# JWT Configuration for Development
+jwt:
+  secret: dev-secret-key-256-bits-long-for-testing-purposes-only
+  expiration: 28800000  # 8 hours for development
+  refresh-expiration: 86400000  # 24 hours for development
+
+server:
+  port: 8080
+
+# Enable H2 Console for development (if needed)
+spring:
+  h2:
+    console:
+      enabled: false

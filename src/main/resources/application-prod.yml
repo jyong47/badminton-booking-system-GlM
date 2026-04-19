@@ -1,0 +1,95 @@
+# Production Environment Configuration
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+      database: 0
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 2
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        use_sql_comments: false
+        generate_statistics: false
+
+  thymeleaf:
+    cache: true
+
+logging:
+  level:
+    com.badminton.booking: WARN
+    org.hibernate.SQL: WARN
+    org.springframework.web: WARN
+    org.springframework.amqp: WARN
+    org.springframework.cache: WARN
+  file:
+    name: /var/log/badminton-booking/application.log
+
+app:
+  payment:
+    tng:
+      api-url: ${TNG_API_URL}
+      webhook-url: ${TNG_WEBHOOK_URL}
+
+  database:
+    production: true
+
+# JWT Configuration for Production
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000  # 24 hours
+  refresh-expiration: 604800000  # 7 days
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 20
+
+# Actuator Configuration for Production
+management:
+  endpoint:
+    health:
+      show-details: never
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+
+# Security Headers
+server:
+  compression:
+    enabled: true
+  tomcat:
+    remoteip:
+      remote-ip-header: x-forwarded-for
+      protocol-header: x-forwarded-proto

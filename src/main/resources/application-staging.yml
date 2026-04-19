@@ -1,0 +1,58 @@
+# Staging Environment Configuration
+
+spring:
+  datasource:
+    url: jdbc:postgresql://staging-db.example.com:5432/badminton_booking_staging
+    username: ${STAGING_DB_USERNAME}
+    password: ${STAGING_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 5
+
+  data:
+    redis:
+      host: staging-redis.example.com
+      port: 6379
+      password: ${STAGING_REDIS_PASSWORD}
+      database: 0
+
+  rabbitmq:
+    host: staging-rabbitmq.example.com
+    port: 5672
+    username: ${STAGING_RABBITMQ_USERNAME}
+    password: ${STAGING_RABBITMQ_PASSWORD}
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        use_sql_comments: false
+
+  thymeleaf:
+    cache: true
+
+logging:
+  level:
+    com.badminton.booking: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.web: INFO
+    org.springframework.amqp: INFO
+    org.springframework.cache: INFO
+
+app:
+  payment:
+    tng:
+      api-url: https://api-staging.tng.com.my
+      webhook-url: https://staging-api.badmintonbooking.com/api/v1/payments/callback
+
+# JWT Configuration for Staging
+jwt:
+  secret: ${STAGING_JWT_SECRET}
+  expiration: 86400000  # 24 hours
+  refresh-expiration: 604800000  # 7 days
+
+server:
+  port: 8080
+  compression:
+    enabled: true
